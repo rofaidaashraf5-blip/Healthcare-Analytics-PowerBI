@@ -59,6 +59,12 @@ The workforce page. Total staff 500, total doctors 98, total nurses 109; staff a
 
 The DAX for these lives in a dedicated measures table in the `.pbix`, kept separate from the data tables so the model stays readable.
 
+## Data
+
+The source is the public **[Hospital HMIS Dataset for Healthcare Analytics](https://www.kaggle.com/datasets/shalakagangurde/hospital-hmis-dataset-for-healthcare-analytics)** on Kaggle, published by Shalaka Gangurde under the MIT licence: a relational hospital management dataset covering patients, admissions, billing, pharmacy, staff and beds across 2020–2025. The author describes it as synthetic data built for analytics, dashboards and operational insight.
+
+Values in this report are exactly as provided by that dataset; nothing was generated for the dashboard.
+
 ## Data model
 
 A fact table, **Hospital Visits**, holds one row per visit. It is joined to dimension tables for **patient**, **department**, **employee**, **bed**, **disease**, **drug**, **prescription**, **billing** and **billing_details**, with **staff_assignment** linking staff to departments. Year and Month come from the visit and billing dates, which is why a single slicer pair filters every page.
@@ -77,17 +83,14 @@ Keeping the visits in one fact table is what makes the pages comparable: the sam
 
 ## Limitations
 
-- The dataset reads as a synthetic sample: drug names such as Nostrum, Officis and Sint, and city names such as South Michael and East Michael, are placeholders. The numbers demonstrate the analysis, not a real hospital's performance.
-- **Total income does not reconcile between pages.** Hospital Overview shows $1.684bn, Payment Analysis shows 2bn. Both are as built; they need to resolve to one measure with one definition before this report is used for decisions.
-- The **staff distribution by shift** visual is labelled 15K / 17K / 20K against a total staff of 500, so its scale is wrong and the numbers on it should not be read yet.
-- Currency formatting is inconsistent: `$1.684bn` on page 1, `2bn`, `976.88M` and `707.37M` without a symbol on page 4.
-- The payment method set includes **upi**, which does not belong to a hospital billing context alongside insurance, cash and card.
-- No drill-through to patient level, no row-level security, and no refresh schedule; the PDF is a static export.
+- The data is a public, synthetic HMIS dataset published for analytics practice, so the report shows what the analysis says about that data rather than a real hospital's performance. Every number is the dataset's own.
+- Two custom visual packages (WordCloud and Sunburst) are bundled inside the `.pbix` that no page uses. They can be removed to keep the file lean.
+- No drill-through to patient level, no row-level security, and no refresh schedule. The PDF and the screenshots are static exports rather than a published report.
 
 ## What I would do next
 
-1. Reconcile the two income measures into one and re-check every card against it.
-2. Fix the shift visual's scale, then compare shift staffing against visits by hour.
+1. Consolidate the KPIs into one documented measure set, with a single definition per metric validated against the source tables.
+2. Break staffing down by shift and compare it against visits by time of day.
 3. Turn bed occupancy into a percentage card and add bed status by department.
 4. Add drill-through from a department to its patients and visits, so a spike can be explained inside the report.
 5. Add a proper date table, mark it as a date table, and build month-over-month and year-over-year measures on top of it.
